@@ -1,0 +1,301 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Quicksand", sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #FFD6E7, #FFB6D5, #E5CCFF);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .45;
+    animation: move 10s ease-in-out infinite alternate;
+}
+
+.one {
+    width: 350px;
+    height: 350px;
+    background: rgb(255, 255, 255);
+    top: -70px;
+    left: -70px;
+}
+
+.two {
+    width: 280px;
+    height: 280px;
+    background: #ffc6df;
+    bottom: -60px;
+    right: -60px;
+}
+
+.three {
+    width: 240px;
+    height: 240px;
+    background: #edd7ff;
+    top: 45%;
+    left: 60%;
+}
+
+#welcomePage,
+#memoryPage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#memoryPage {
+    display: none;
+}
+
+.container,
+.memoryContainer {
+    text-align: center;
+}
+
+.smallText {
+    color: #8b6f81;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.title {
+    font-family: "Pacifico", cursive;
+    color: white;
+    font-size: 70px;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    color: #76596d;
+    font-size: 22px;
+    line-height: 1.8;
+    margin-bottom: 45px;
+}
+
+.gift-box {
+    width: 180px;
+    height: 180px;
+    position: relative;
+    margin: 0 auto 45px;
+    animation: float 2s ease-in-out infinite;
+}
+
+.box {
+    position: absolute;
+    bottom: 0;
+    width: 180px;
+    height: 125px;
+    background: #ff8fbd;
+    border-radius: 0 0 18px 18px;
+}
+
+.lid {
+    position: absolute;
+    top: 15px;
+    left: -10px;
+    width: 200px;
+    height: 42px;
+    background: #ff6ca8;
+    border-radius: 15px;
+    transition: 1s;
+}
+
+.ribbon-v {
+    position: absolute;
+    left: 80px;
+    width: 20px;
+    height: 180px;
+    background: white;
+    z-index: 2;
+}
+
+.ribbon-h {
+    position: absolute;
+    top: 68px;
+    width: 180px;
+    height: 20px;
+    background: white;
+    z-index: 2;
+}
+
+#openBtn {
+    padding: 15px 35px;
+    border: none;
+    border-radius: 50px;
+    background: #ff5fa2;
+    color: white;
+    font-size: 18px;
+    font-family: "Quicksand", sans-serif;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 10px 25px rgba(255, 95, 162, .35);
+}
+
+#openBtn:hover {
+    transform: scale(1.05);
+}
+
+#openBtn:active {
+    transform: scale(.95);
+}
+
+/* ---------- الصفحة الثانية ---------- */
+
+.memoryTitle {
+    font-family: "Pacifico", cursive;
+    color: white;
+    font-size: 65px;
+    margin-bottom: 25px;
+}
+
+.photoText {
+    font-size: 28px;
+    font-weight: 700;
+    color: #7a5a70;
+    margin-bottom: 30px;
+}
+
+.photoCard {
+    width: 340px;
+    height: 430px;
+    margin: auto;
+    background: white;
+    padding: 10px;
+    border-radius: 22px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .15);
+    overflow: hidden;
+    animation: photoShow 1s;
+}
+
+.memoryPhoto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+#letterSection {
+    display: none;
+    max-width: 700px;
+    animation: fadeUp 1s;
+}
+
+.letter {
+    margin-top: 20px;
+    font-size: 21px;
+    line-height: 1.9;
+    color: #77596d;
+    padding: 0 20px;
+}
+
+/* ---------- فتح الصندوق ---------- */
+
+.gift-box.open .lid {
+    transform: translateY(-75px) rotate(-18deg);
+}
+
+/* ---------- الأنيميشن ---------- */
+
+@keyframes float {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes photoShow {
+
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+@keyframes move {
+
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(40px, -30px);
+    }
+
+}
+
+/* ---------- موبايل ---------- */
+
+@media(max-width:768px) {
+
+    .title {
+        font-size: 50px;
+    }
+
+    .subtitle {
+        font-size: 18px;
+        padding: 0 20px;
+    }
+
+    .photoCard {
+        width: 270px;
+        height: 360px;
+    }
+
+    .memoryTitle {
+        font-size: 45px;
+    }
+
+    .letter {
+        font-size: 18px;
+    }
+
+}
